@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta los catálogos de vasos YOUMI y productos térmicos de mayoreo, y conoce las promociones de papel UMI.">
+  <meta name="theme-color" content="#102852">
+  <title>Catálogos de Mayoreo | YOUMI y UMI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102852;
+      --ink: #162744;
+      --muted: #4e617b;
+      --blue: #1854c8;
+      --paper: #f5f8fd;
+      --line: #dce5f3;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    :focus-visible { outline: 3px solid #d17b00; outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header { background: white; }
+    .header-row, .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 28px;
+      min-height: 74px;
+    }
+    .brand { color: var(--navy); font-size: 1.1rem; font-weight: 800; text-decoration: none; }
+    .brand::before {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: var(--blue);
+      content: "";
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+    nav a, .footer-row a { font-size: .94rem; font-weight: 650; text-decoration: none; }
+    nav a:hover, .footer-row a:hover { text-decoration: underline; }
+
+    .hero {
+      color: white;
+      background: radial-gradient(ellipse at 92% 12%, #246bc0 0, #183d78 42%, var(--navy) 78%);
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 70px);
+      padding-block: clamp(42px, 7vw, 88px);
+    }
+    .hero h1 {
+      max-width: 10ch;
+      font-size: clamp(2.8rem, 6.8vw, 5.1rem);
+      line-height: .99;
+      letter-spacing: -.055em;
+    }
+    .hero-copy > p { max-width: 35ch; margin-top: 25px; color: #d8e7ff; font-size: 1.12rem; line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 22px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 11px 16px;
+      background: var(--blue);
+      color: white;
+      font-weight: 720;
+      text-decoration: none;
+    }
+    .button:hover { background: #1044a6; }
+    .hero .button { background: white; color: var(--navy); }
+    .hero .button:hover { background: #e8f2ff; }
+    .text-link { font-weight: 680; text-underline-offset: 4px; }
+    .flyers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(9px, 2vw, 22px); }
+    .flyers a {
+      display: block;
+      overflow: hidden;
+      border: 1px solid #d8e7ff69;
+      border-radius: 12px;
+      box-shadow: 0 16px 35px #061e4e78;
+      transition: transform .2s ease;
+    }
+    .flyers a:nth-child(2) { margin-top: 25px; }
+    .flyers a:hover { transform: translateY(-5px); }
+
+    .section { padding-block: clamp(40px, 6vw, 72px); }
+    .section h2 { margin-bottom: 22px; font-size: clamp(1.8rem, 4vw, 2.85rem); letter-spacing: -.04em; line-height: 1.12; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: white; }
+    .card-body { padding: clamp(18px, 3vw, 27px); }
+    .card h3 { font-size: 1.28rem; line-height: 1.2; }
+    .card p, .contact p { margin-top: 8px; color: var(--muted); line-height: 1.55; }
+    .catalog-card { display: flex; flex-direction: column; }
+    .catalog-card .card-body { display: flex; flex: 1; flex-direction: column; align-items: start; }
+    .catalog-card .actions { margin-top: auto; padding-top: 20px; }
+    .preview {
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--line);
+      background: #e8effb;
+      padding: 16px 12px;
+    }
+    .preview img { width: 100%; height: clamp(150px, 20vw, 213px); object-fit: contain; }
+    .promotions { background: #eaf2ff; }
+    .price { display: block; margin-top: 12px; color: var(--navy); font-size: 1.55rem; font-weight: 820; }
+    .price small { font-size: .95rem; }
+    .promotion-link { display: inline-block; margin-top: 12px; color: var(--blue); }
+
+    .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 22px 48px; }
+    .contact h2 { margin-bottom: 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 18px; }
+    .contact-links a { color: var(--blue); }
+    .qr { display: grid; justify-items: center; gap: 7px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: white; font-size: .86rem; font-weight: 650; text-decoration: none; }
+    .qr:hover { text-decoration: underline; }
+    footer { border-top: 1px solid var(--line); background: white; color: var(--muted); }
+
+    @media (max-width: 760px) {
+      .hero-layout { grid-template-columns: minmax(0, 1fr); }
+      .hero h1 { max-width: 14ch; }
+      .flyers { max-width: 520px; }
+    }
+
+    @media (max-width: 575px) {
+      .wrap { width: calc(100% - 32px); }
+      .header-row, .footer-row { padding-block: 14px; }
+      .grid, .contact { grid-template-columns: minmax(0, 1fr); }
+      .qr { justify-self: start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flyers a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <div class="wrap header-row">
+      <a class="brand" href="#inicio">Catálogos de Mayoreo</a>
+      <nav aria-label="Navegación principal">
+        <a href="#catalogos">Catálogos</a>
+        <a href="#promociones">Promociones</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <h1 id="titulo">Desechables al mayoreo</h1>
+          <p>Consulta precios y presentaciones de vasos YOUMI, productos térmicos y papel UMI.</p>
+          <div class="actions">
+            <a class="button" href="#catalogos">Ver catálogos <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#promociones">Ver promociones</a>
+          </div>
+        </div>
+        <div class="flyers">
+          <a href="#papel" aria-label="Ver promoción de papel higiénico UMI">
+            <img src="150a385e-d5ab-48b7-a713-2c290453c9af.webp" width="1086" height="1448" alt="">
+          </a>
+          <a href="#panuelos" aria-label="Ver promoción de pañuelos desechables UMI">
+            <img src="8344ab95-acee-4bf2-8ffe-1c57ae39397e.webp" width="1087" height="1447" alt="">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="catalogos" aria-labelledby="titulo-catalogos">
+      <h2 id="titulo-catalogos">Catálogos de productos</h2>
+      <div class="grid">
+        <article class="card catalog-card">
+          <div class="preview"><img src="catalogo-youmi.webp" loading="lazy" alt=""></div>
+          <div class="card-body">
+            <h3>Vasos de polipropileno YOUMI</h3>
+            <p>Cinco presentaciones con precios y cantidades por caja.</p>
+            <div class="actions">
+              <a class="button" href="YOUMI%20CATALOGO.pdf" target="_blank" rel="noopener">Abrir catálogo <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="YOUMI%20CATALOGO.pdf" download>Descargar PDF</a>
+            </div>
+          </div>
+        </article>
+        <article class="card catalog-card">
+          <div class="preview"><img src="catalogo-termicos.webp" loading="lazy" alt=""></div>
+          <div class="card-body">
+            <h3>Productos térmicos</h3>
+            <p>Contenedores, charolas y platos. Lista de precios de noviembre de 2026.</p>
+            <div class="actions">
+              <a class="button" href="Catalogo%20Precios%20Mayoreo%202026-11.pdf" target="_blank" rel="noopener">Abrir catálogo <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="Catalogo%20Precios%20Mayoreo%202026-11.pdf" download>Descargar PDF</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section promotions" id="promociones" aria-labelledby="titulo-promociones">
+      <div class="wrap">
+        <h2 id="titulo-promociones">Promociones UMI</h2>
+        <div class="grid">
+          <article class="card card-body" id="papel">
+            <h3>Papel higiénico en rollo</h3>
+            <p>12 rollos de 200 hojas cada uno · 4 capas.</p>
+            <strong class="price">$130 <small>+ IVA</small></strong>
+            <a class="text-link promotion-link" href="150a385e-d5ab-48b7-a713-2c290453c9af.webp" target="_blank" rel="noopener">Abrir imagen de papel higiénico <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="card card-body" id="panuelos">
+            <h3>Pañuelos desechables</h3>
+            <p>10 paquetes · 5 capas · Relieve en 4 lados.</p>
+            <strong class="price">$130 <small>+ IVA</small></strong>
+            <a class="text-link promotion-link" href="8344ab95-acee-4bf2-8ffe-1c57ae39397e.webp" target="_blank" rel="noopener">Abrir imagen de pañuelos <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section contact" id="contacto" aria-labelledby="titulo-contacto">
+      <div>
+        <h2 id="titulo-contacto">Contacto</h2>
+        <p>Consulta disponibilidad y precios de mayoreo.</p>
+        <div class="contact-links">
+          <a class="text-link" href="https://wa.me/526868362078">WhatsApp en español</a>
+          <a class="text-link" href="https://wa.me/526863906000">WhatsApp en chino</a>
+          <a class="text-link" href="tel:+526868378730">Oficina · 686-837-87-30</a>
+        </div>
+      </div>
+      <a class="qr" href="https://wa.me/message/GIFHOAY4JK6EJ1?src=qr">
+        <img src="qr-whatsapp.png" width="128" height="128" loading="lazy" alt="Código QR de WhatsApp">
+        Abrir WhatsApp
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>Catálogos de Mayoreo</span>
+      <a href="#inicio">Volver al inicio ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
